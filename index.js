@@ -21,6 +21,21 @@ import makeWASocket, {
   DisconnectReason,
 } from "@whiskeysockets/baileys";
 
+// Charge le fichier .env s'il existe (démarrage local sur un ordinateur).
+try {
+  const envFile = path.join(process.cwd(), ".env");
+  if (fs.existsSync(envFile)) {
+    for (const line of fs.readFileSync(envFile, "utf8").split(/\r?\n/)) {
+      const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)$/);
+      if (!match) continue;
+      const value = match[2].trim().replace(/^["']|["']$/g, "");
+      if (process.env[match[1]] === undefined) process.env[match[1]] = value;
+    }
+  }
+} catch {
+  // Pas de fichier .env : les variables viennent de l'hébergeur.
+}
+
 const PORT = Number(process.env.PORT || 3000);
 const BRIDGE_SECRET = process.env.BRIDGE_SECRET || "";
 const WEBHOOK_SECRET = process.env.WEBHOOK_SECRET || "";
