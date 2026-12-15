@@ -4,7 +4,6 @@ services:
     runtime: node
     plan: starter
     region: frankfurt
-    rootDir: bridge
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /health
