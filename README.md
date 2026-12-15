@@ -8,6 +8,25 @@ persistant avec un système de fichiers pour conserver la session. Ce service do
 en continu chez un hébergeur (Render, Railway, Fly.io, VPS…), puis ses deux valeurs être copiées
 dans les secrets de l'application.
 
+## 0. Option gratuite : sur un ordinateur du bureau (Windows)
+
+Aucune carte bancaire, aucun abonnement. La passerelle tourne sur un PC Windows qui reste allumé,
+et une adresse publique gratuite (ngrok) la rend joignable par l'application.
+
+1. Installer Node.js (version LTS) depuis https://nodejs.org.
+2. Télécharger le dépôt (« Code » → « Download ZIP ») et le décompresser.
+3. Double-cliquer sur `DEMARRER-WINDOWS.bat` : le fichier `.env` est créé.
+4. Ouvrir `.env` avec le Bloc-notes, renseigner `BRIDGE_SECRET`, `WEBHOOK_SECRET` et
+   `APP_BASE_URL`, enregistrer.
+5. Relancer `DEMARRER-WINDOWS.bat` : la fenêtre affiche « à l'écoute sur :3000 ».
+6. Créer un compte gratuit sur https://ngrok.com, télécharger `ngrok.exe`, le placer dans ce
+   dossier, lancer `TUNNEL-NGROK.bat` et saisir le domaine gratuit fourni par ngrok (il ne
+   change plus ensuite).
+7. Copier l'adresse `https://….ngrok-free.app` dans le secret `WHATSAPP_BRIDGE_URL`.
+
+Le PC doit rester allumé et connecté à Internet : c'est lui qui maintient la session WhatsApp.
+S'il redémarre, relancer les deux fichiers ; le QR code n'est pas à rescanner.
+
 ## 1. Déployer
 
 ```bash
