@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: bamboo-whatsapp-bridge
+    runtime: node
+    plan: starter
+    region: frankfurt
+    rootDir: bridge
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: SESSION_DIR
+        value: /var/data/sessions
+      - key: LOG_LEVEL
+        value: info
+      - key: BRIDGE_SECRET
+        sync: false
+      - key: WEBHOOK_SECRET
+        sync: false
+      - key: APP_BASE_URL
+        sync: false
+    disk:
+      name: bamboo-sessions
+      mountPath: /var/data
+      sizeGB: 1
